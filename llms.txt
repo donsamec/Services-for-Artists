@@ -1,0 +1,24 @@
+# Don Samec
+
+> Visual communication for artists — photography, video and custom websites. Based in Cork, Ireland, working with artists and galleries internationally. One-time pricing, no subscriptions.
+
+Don Samec is a photographer, filmmaker and web developer who helps artists and galleries with artwork digitization, artist documentation, video production and custom-built portfolio websites. This is a single-page service site; all sections live on the homepage.
+
+## Services
+
+- [About](https://www.donsamec.com/#about): Background, experience, Poetonic practice and exhibition history.
+- [Photography](https://www.donsamec.com/#photography): High-fidelity artwork digitization for archives, catalogues and reproduction.
+- [Video](https://www.donsamec.com/#video): Mini documentaries, hero videos and social reels for artists and galleries.
+- [Websites](https://www.donsamec.com/#websites): Three tiers of custom artist websites — static, CMS-editable, or full ecommerce platform.
+- [Contact](https://www.donsamec.com/#contact): Email, phone and location details.
+
+## Website Tiers
+
+- [Tier 1 — Static Presence](https://www.donsamec.com/#case-t1): €290–349 one-time. Up to 4 pages, custom domain, fully responsive. Example: donsamec.com.
+- [Tier 2 — Editable Site](https://www.donsamec.com/#case-t2): €690–790 one-time. Sanity CMS, up to 6 pages, shop-ready. Example: corkcollagecollective.com.
+- [Tier 3 — Full Platform](https://www.donsamec.com/#case-t3): €1,490 one-time. Stripe ecommerce, mailing list, photography and hero video included. Example: poetonic.com.
+
+## Optional
+
+- [Full site content (markdown)](https://www.donsamec.com/llms-full.txt): Complete text of all sections in one file.
+- [Poetonic — artist practice](https://poetonic.com): Don Samec's own collage art platform and Tier 3 reference build.

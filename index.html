@@ -5,28 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#faf9f6">
 
-<title>Don Samec, Visual Communication for Artists</title>
+<title>Don Samec - Visual Communication for Artists</title>
 <meta name="description" content="Photography, video and websites for artists and galleries. Artwork digitization, artist documentation, and custom-built artist websites. Based in Ireland, working internationally.">
 <meta name="keywords" content="visual communication for artists, artist photography Ireland, artwork digitization, artist website Cork, artist video production, websites for artists, artist portfolio website Ireland, gallery website Ireland">
 <meta name="author" content="Don Samec">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://donsamec.com/">
+<link rel="canonical" href="https://www.donsamec.com/">
+<link rel="alternate" type="text/plain" href="https://www.donsamec.com/llms.txt" title="LLMs">
+<link rel="alternate" type="text/plain" href="https://www.donsamec.com/llms-full.txt" title="LLMs Full">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://donsamec.com/">
-<meta property="og:title" content="Don Samec, Visual Communication for Artists">
+<meta property="og:url" content="https://www.donsamec.com/">
+<meta property="og:title" content="Don Samec - Visual Communication for Artists">
 <meta property="og:description" content="Photography, video and websites for artists and galleries. Artwork digitization, artist documentation, and custom-built artist websites.">
-<meta property="og:image" content="https://donsamec.com/media/t1-hero.jpg">
+<meta property="og:image" content="https://www.donsamec.com/media/t1-hero.jpg">
 <meta property="og:locale" content="en_IE">
 <meta property="og:site_name" content="Don Samec">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://donsamec.com/">
-<meta name="twitter:title" content="Don Samec, Visual Communication for Artists">
+<meta name="twitter:url" content="https://www.donsamec.com/">
+<meta name="twitter:title" content="Don Samec - Visual Communication for Artists">
 <meta name="twitter:description" content="Photography, video and websites for artists and galleries.">
-<meta name="twitter:image" content="https://donsamec.com/media/t1-hero.jpg">
+<meta name="twitter:image" content="https://www.donsamec.com/media/t1-hero.jpg">
 
 <link rel="icon" type="image/jpeg" href="media/favicon.jpg">
 <link rel="apple-touch-icon" href="media/favicon.jpg">
@@ -38,9 +40,9 @@
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://donsamec.com/#person",
+      "@id": "https://www.donsamec.com/#person",
       "name": "Don Samec",
-      "url": "https://donsamec.com",
+      "url": "https://www.donsamec.com",
       "email": "hello@donsamec.com",
       "telephone": "+353830971140",
       "jobTitle": "Visual Communication Artist",
@@ -50,10 +52,30 @@
       ]
     },
     {
+      "@type": "WebSite",
+      "@id": "https://www.donsamec.com/#website",
+      "name": "Don Samec - Visual Communication for Artists",
+      "url": "https://www.donsamec.com",
+      "description": "Photography, video and custom websites for artists and galleries. Based in Cork, Ireland.",
+      "publisher": { "@id": "https://www.donsamec.com/#person" },
+      "inLanguage": "en-IE"
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://www.donsamec.com/#service",
+      "name": "Don Samec - Visual Communication for Artists",
+      "url": "https://www.donsamec.com",
+      "image": "https://www.donsamec.com/media/t1-hero.jpg",
+      "description": "Artwork photography, artist video production and custom portfolio websites for artists and galleries.",
+      "provider": { "@id": "https://www.donsamec.com/#person" },
+      "areaServed": ["Ireland", "Europe", "International"],
+      "serviceType": ["Artwork Photography", "Artist Video Production", "Artist Website Design"]
+    },
+    {
       "@type": "LocalBusiness",
-      "@id": "https://donsamec.com/#business",
-      "name": "Don Samec, Visual Communication for Artists",
-      "url": "https://donsamec.com",
+      "@id": "https://www.donsamec.com/#business",
+      "name": "Don Samec - Visual Communication for Artists",
+      "url": "https://www.donsamec.com",
       "email": "hello@donsamec.com",
       "telephone": "+353830971140",
       "address": {
@@ -84,13 +106,15 @@
             "priceSpecification": [
               {
                 "@type": "PriceSpecification",
-                "price": "290",
+                "minPrice": "290",
+                "maxPrice": "349",
                 "priceCurrency": "EUR",
                 "name": "Tier 1, Static Presence"
               },
               {
                 "@type": "PriceSpecification",
-                "price": "690",
+                "minPrice": "690",
+                "maxPrice": "790",
                 "priceCurrency": "EUR",
                 "name": "Tier 2, Editable Site with CMS"
               },
@@ -111,7 +135,6 @@
 
 <style>
   * { -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -435,6 +458,8 @@
   }
 
   .gallery-item:hover::after { background: rgba(15,14,13,0.04); }
+
+  .gallery-item picture { display: block; }
 
   .gallery-img-real {
     width: 100%;
@@ -1387,12 +1412,11 @@
   }
 </style>
 </head>
-<script defer src="/_vercel/insights/script.js"></script>
 <body>
 
 <!-- NAV -->
 <nav>
-  <a href="#" class="logo">Don Samec<span>.</span></a>
+  <a href="#" class="logo">Don Samec</a>
   <ul id="nav-menu">
     <li><a href="#about">About</a></li>
     <li><a href="#photography">Photography</a></li>
@@ -1504,28 +1528,28 @@
 
   <div class="gallery-masonry reveal-group">
     <div class="gallery-item reveal" data-full="media/photo1-full.jpg">
-      <img src="media/photo1.jpg" alt="Artwork documentation" class="gallery-img-real" loading="lazy" decoding="async">
+      <picture><source srcset="media/photo1.webp" type="image/webp"><img src="media/photo1.jpg" alt="Collage portrait with Irish Examiner newspaper clippings" class="gallery-img-real" loading="lazy" decoding="async"></picture>
     </div>
     <div class="gallery-item reveal d1" data-full="media/photo2-full.jpg">
-      <img src="media/photo2.jpg" alt="Artwork documentation" class="gallery-img-real" loading="lazy" decoding="async">
+      <picture><source srcset="media/photo2.webp" type="image/webp"><img src="media/photo2.jpg" alt="Two abstract mixed-media collages in white frames" class="gallery-img-real" loading="lazy" decoding="async"></picture>
     </div>
     <div class="gallery-item reveal d2" data-full="media/photo3-full.jpg">
-      <img src="media/photo3.jpg" alt="Artwork documentation" class="gallery-img-real" loading="lazy" decoding="async">
+      <picture><source srcset="media/photo3.webp" type="image/webp"><img src="media/photo3.jpg" alt="Sculptural installation documented in a gallery space" class="gallery-img-real" loading="lazy" decoding="async"></picture>
     </div>
     <div class="gallery-item reveal d1" data-full="media/photo4-full.jpg">
-      <img src="media/photo4.jpg" alt="Artwork documentation" class="gallery-img-real" loading="lazy" decoding="async">
+      <picture><source srcset="media/photo4.webp" type="image/webp"><img src="media/photo4.jpg" alt="Industrial mixed-media wall sculpture with copper piping" class="gallery-img-real" loading="lazy" decoding="async"></picture>
     </div>
     <div class="gallery-item reveal d2" data-full="media/photo5-full.jpg">
-      <img src="media/photo5.jpg" alt="Artwork documentation" class="gallery-img-real" loading="lazy" decoding="async">
+      <picture><source srcset="media/photo5.webp" type="image/webp"><img src="media/photo5.jpg" alt="Collage artwork in a red frame, studio documentation" class="gallery-img-real" loading="lazy" decoding="async"></picture>
     </div>
     <div class="gallery-item reveal d3" data-full="media/photo6-full.jpg">
-      <img src="media/photo6.jpg" alt="Artwork documentation" class="gallery-img-real" loading="lazy" decoding="async">
+      <picture><source srcset="media/photo6.webp" type="image/webp"><img src="media/photo6.jpg" alt="Pair of collage paintings in a contemporary interior" class="gallery-img-real" loading="lazy" decoding="async"></picture>
     </div>
     <div class="gallery-item reveal d2" data-full="media/photo7-full.jpg">
-      <img src="media/photo7.jpg" alt="Artwork documentation" class="gallery-img-real" loading="lazy" decoding="async">
+      <picture><source srcset="media/photo7.webp" type="image/webp"><img src="media/photo7.jpg" alt="Abstract collage with map fragments and French text" class="gallery-img-real" loading="lazy" decoding="async"></picture>
     </div>
     <div class="gallery-item reveal d3" data-full="media/photo8-full.jpg">
-      <img src="media/photo8.jpg" alt="Artwork documentation" class="gallery-img-real" loading="lazy" decoding="async">
+      <picture><source srcset="media/photo8.webp" type="image/webp"><img src="media/photo8.jpg" alt="Artist zine cards on a ring binding, product photography" class="gallery-img-real" loading="lazy" decoding="async"></picture>
     </div>
   </div>
 
@@ -1698,10 +1722,10 @@
     <div class="site-case-meta">
       <p class="site-case-tier">Tier 1: Static Presence</p>
       <h3 class="site-case-name">donsamec<em>.com</em></h3>
-      <p class="site-case-url"><a href="https://donsamec.com" target="_blank">donsamec.com ↗</a></p>
+      <p class="site-case-url"><a href="https://www.donsamec.com" target="_blank" rel="noopener noreferrer">donsamec.com ↗</a></p>
       <p class="site-case-desc">The site you are on right now. A static portfolio and service showcase, no CMS, no database, nothing to maintain. Fast, typographically strong, and entirely self-contained.</p>
       <div class="site-case-tags">
-        <span>GitHub Pages</span>
+        <span>Vercel</span>
         <span>Static HTML</span>
         <span>Custom domain</span>
       </div>
@@ -1718,7 +1742,7 @@
     <div class="site-case-meta">
       <p class="site-case-tier">Tier 2: Editable Site with CMS</p>
       <h3 class="site-case-name">Cork Collage<br><em>Collective</em></h3>
-      <p class="site-case-url"><a href="https://corkcollagecollective.com" target="_blank">corkcollagecollective.com ↗</a></p>
+      <p class="site-case-url"><a href="https://corkcollagecollective.com" target="_blank" rel="noopener noreferrer">corkcollagecollective.com ↗</a></p>
       <p class="site-case-desc">A community platform for a collage collective, members submit work, browse monthly archives, download archival photos, and sign up to the newsletter. The studio gives full editorial control: approve submissions, toggle homepage features, manage events, publish monthly photos.</p>
       <div class="site-case-tags">
         <span>Next.js 15</span>
@@ -1740,7 +1764,7 @@
     <div class="site-case-meta">
       <p class="site-case-tier">Tier 3: Full Platform</p>
       <h3 class="site-case-name">Poetonic<em>.com</em></h3>
-      <p class="site-case-url"><a href="https://poetonic.com" target="_blank">poetonic.com ↗</a></p>
+      <p class="site-case-url"><a href="https://poetonic.com" target="_blank" rel="noopener noreferrer">poetonic.com ↗</a></p>
       <p class="site-case-desc">A complete artist platform built from scratch: shop, portfolio, mailing list, built-in chat. Originals and editions sold directly via Stripe, no platform cut. All photography and video produced in-house. The architecture that every Tier 3 build is modelled on.</p>
       <div class="site-case-tags">
         <span>Next.js</span>
@@ -1779,7 +1803,7 @@
       </div>
       <div class="contact-item">
         <span class="contact-key">Artist site</span>
-        <a href="https://poetonic.com" target="_blank" class="contact-val">poetonic.com</a>
+        <a href="https://poetonic.com" target="_blank" rel="noopener noreferrer" class="contact-val">poetonic.com</a>
       </div>
       <div class="contact-item">
         <span class="contact-key">Location</span>
@@ -1792,13 +1816,13 @@
 
 <!-- FOOTER -->
 <footer>
-  <p class="footer-left">Don Samec, Visual Communication for Artists</p>
+  <p class="footer-left">Don Samec - Visual Communication for Artists</p>
   <div class="footer-right">
     <a href="#about">About</a>
     <a href="#photography">Photography</a>
     <a href="#video">Video</a>
     <a href="#websites">Websites</a>
-    <a href="https://poetonic.com" target="_blank">Poetonic</a>
+    <a href="https://poetonic.com" target="_blank" rel="noopener noreferrer">Poetonic</a>
   </div>
 </footer>
 
@@ -1996,8 +2020,6 @@
     if (e.key === 'Escape') closeLightbox();
   });
 </script>
-
-
-
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

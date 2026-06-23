@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://donsamec.com/sitemap.xml
+Sitemap: https://www.donsamec.com/sitemap.xml
+
+# LLM-readable site summary: https://www.donsamec.com/llms.txt
