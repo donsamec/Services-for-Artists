@@ -97,7 +97,7 @@
           {
             "@type": "Offer",
             "name": "Artist Video Production",
-            "description": "Mini documentaries, hero videos and reels for artists and galleries."
+            "description": "Event promos, hero videos and educational videos for artists and galleries."
           },
           {
             "@type": "Offer",
@@ -491,24 +491,42 @@
   }
 
   /* ── REELS GRID ──────────────────────────── */
-  .reels-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-    border-bottom: 1px solid var(--rule);
-    background: var(--bg);
-    padding: 5rem 6rem;
+  .reels-block {
     max-width: 1400px;
     margin: 0 auto;
+    padding: 5rem 6rem 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
   }
+
+  .reels-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    background: transparent;
+    padding: 0;
+    max-width: none;
+    margin: 0;
+    border: none;
+  }
+
+  .reels-grid::-webkit-scrollbar { display: none; }
 
   .reel-item {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.75rem;
-    padding: 0 3rem;
+    gap: 1.5rem;
+    flex: 0 0 calc(100% / 3);
+    scroll-snap-align: start;
+    padding: 0 1.75rem 0.25rem;
     border-right: 1px solid var(--rule);
+    box-sizing: border-box;
   }
 
   .reel-item:last-child { border-right: none; }
@@ -586,15 +604,76 @@
     z-index: 1;
   }
 
-  .reel-label {
+  .reel-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.4rem;
+    text-align: center;
+    max-width: 16rem;
+    min-height: 3.6rem;
+  }
+
+  .reel-kicker,
+  .reel-title,
+  .reel-detail {
     font-family: var(--font-ui);
+    line-height: 1.4;
+  }
+
+  .reel-kicker,
+  .reel-detail {
     font-size: 0.58rem;
     letter-spacing: 0.14em;
-    text-transform: uppercase;
     color: var(--muted);
   }
 
-  .reel-dots { display: none; }
+  .reel-detail { text-transform: uppercase; }
+
+  .reel-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.11em;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .reel-watch {
+    margin-top: 0.1rem;
+    font-family: var(--font-ui);
+    font-size: 0.62rem;
+    letter-spacing: 0.01em;
+    line-height: 1.45;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1px;
+  }
+
+  .reel-watch:hover {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  .reel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 1.35rem 0 2.25rem;
+  }
+
+  .reel-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--rule);
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    transition: background 0.25s;
+  }
+
+  .reel-dot.active { background: var(--ink); }
 
   /* ── VIDEO ───────────────────────────────── */
   .video-section-header {
@@ -1270,9 +1349,9 @@
     .about-left { position: static; }
     .about-portrait { max-width: 280px; }
     .gallery-masonry { columns: 2; }
-    .reels-grid { padding: 3rem 1.5rem; }
-    .reel-item { padding: 0 1rem; }
-    .reel-phone { max-width: 180px; }
+    .reels-block { padding: 3rem 1.5rem 0; }
+    .reel-item { padding: 0 1rem 0.25rem; }
+    .reel-phone { max-width: 200px; }
     .case-study-header { grid-template-columns: 1fr; gap: 1.5rem; }
     .tier-grid { grid-template-columns: 1fr; border-left: none; }
     .tier-card { border-left: 1px solid var(--rule); }
@@ -1328,52 +1407,26 @@
 
     .gallery-masonry { columns: 1; }
 
-    /* Mobile: horizontal swipe carousel */
+    /* Mobile: horizontal swipe carousel — every reel, not a fixed pair */
+    .reels-block { padding: 3rem 0 0; }
     .reels-grid {
-      display: flex;
-      flex-direction: row;
-      overflow-x: scroll;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding: 3rem 1.25rem 2rem;
+      padding: 0 1.25rem;
       gap: 1.5rem;
-      border-bottom: none;
     }
-    .reels-grid::-webkit-scrollbar { display: none; }
     .reel-item {
       flex: 0 0 75vw;
       scroll-snap-align: center;
-      align-items: center;
       border-right: none;
       padding: 0;
-      display: flex;
-      flex-direction: column;
       gap: 1rem;
     }
-    .reel-item:nth-child(2),
-    .reel-item:nth-child(3) { display: flex; }
     .reel-phone { max-width: 100%; width: 100%; cursor: pointer; }
     .reel-phone:hover { transform: none; box-shadow: 0 2px 4px rgba(15,14,13,0.05), 0 12px 40px rgba(15,14,13,0.1), inset 0 0 0 1px rgba(15,14,13,0.07); }
 
     /* hide play icon on mobile */
     .reel-play { display: none; }
 
-    /* dots */
-    .reel-dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      padding: 0 0 2.5rem;
-      border-bottom: 1px solid var(--rule);
-    }
-    .reel-dot {
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      background: var(--rule);
-      transition: background 0.25s;
-    }
-    .reel-dot.active { background: var(--ink); }
+    .reel-dots { padding: 1.15rem 0 2.25rem; }
 
     .video-section-header { padding: 4rem 1.25rem 2rem; }
     .video-type { padding: 1.5rem 1.25rem; }
@@ -1572,60 +1625,105 @@
 
 <section style="padding: 0; max-width: none; border-top: none;">
 
-  <!-- Reels grid -->
+  <!-- Reels scroller -->
+  <div class="reels-block reveal">
   <div class="reels-grid">
-    <div class="reel-item reveal">
+    <div class="reel-item">
+      <div class="reel-phone">
+        <video class="reel-video" src="media/reel7.mp4" poster="media/reel7-thumb.jpg" loop muted playsinline preload="metadata"></video>
+        <div class="reel-play">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="rgba(250,249,246,0.9)" stroke="none"/></svg>
+        </div>
+      </div>
+      <div class="reel-caption">
+        <p class="reel-kicker">Hero Videos</p>
+        <p class="reel-title">Studio Hero Video</p>
+      </div>
+    </div>
+    <div class="reel-item">
       <div class="reel-phone">
         <video class="reel-video" src="media/reel1.mp4" poster="media/reel1-thumb.jpg" loop muted playsinline preload="metadata"></video>
         <div class="reel-play">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="rgba(250,249,246,0.9)" stroke="none"/></svg>
         </div>
       </div>
-      <p class="reel-label">World Collage Day</p>
+      <div class="reel-caption">
+        <p class="reel-kicker">Event Promo</p>
+        <p class="reel-title">World Collage Day</p>
+        <p class="reel-detail">Collage workshop</p>
+      </div>
     </div>
-    <div class="reel-item reveal d2">
+    <div class="reel-item">
       <div class="reel-phone">
         <video class="reel-video" src="media/reel2.mp4" poster="media/reel2-thumb.jpg" loop muted playsinline preload="metadata"></video>
         <div class="reel-play">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="rgba(250,249,246,0.9)" stroke="none"/></svg>
         </div>
       </div>
-      <p class="reel-label">Studio Process</p>
+      <div class="reel-caption">
+        <p class="reel-kicker">Event Promo</p>
+        <p class="reel-title">Sip n Snip</p>
+        <p class="reel-detail">Collage art exhibition</p>
+      </div>
     </div>
-    <div class="reel-item reveal d3">
+    <div class="reel-item">
       <div class="reel-phone">
         <video class="reel-video" src="media/reel3.mp4" poster="media/reel3-thumb.jpg" loop muted playsinline preload="metadata"></video>
         <div class="reel-play">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="rgba(250,249,246,0.9)" stroke="none"/></svg>
         </div>
       </div>
-      <p class="reel-label">Event Promo</p>
+      <div class="reel-caption">
+        <p class="reel-kicker">Event Promo</p>
+        <p class="reel-title">33RPM</p>
+        <p class="reel-detail">Collage art exhibition</p>
+      </div>
+    </div>
+    <div class="reel-item">
+      <div class="reel-phone">
+        <video class="reel-video" src="media/reel4.mp4" poster="media/reel4-thumb.jpg" loop muted playsinline preload="metadata"></video>
+        <div class="reel-play">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="rgba(250,249,246,0.9)" stroke="none"/></svg>
+        </div>
+      </div>
+      <div class="reel-caption">
+        <p class="reel-kicker">Educational Videos</p>
+        <a class="reel-watch" href="https://youtu.be/Dr5Pq9wjLac" target="_blank" rel="noopener noreferrer">Watch the whole video here</a>
+      </div>
+    </div>
+    <div class="reel-item">
+      <div class="reel-phone">
+        <video class="reel-video" src="media/reel5.mp4" poster="media/reel5-thumb.jpg" loop muted playsinline preload="metadata"></video>
+        <div class="reel-play">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="rgba(250,249,246,0.9)" stroke="none"/></svg>
+        </div>
+      </div>
+      <div class="reel-caption">
+        <p class="reel-kicker">Educational Videos</p>
+        <a class="reel-watch" href="https://youtu.be/7Je4rl6A9H4" target="_blank" rel="noopener noreferrer">Watch the whole video here</a>
+      </div>
     </div>
   </div>
 
-  <!-- swipe dots (mobile only) -->
-  <div class="reel-dots" id="reel-dots">
-    <div class="reel-dot active"></div>
-    <div class="reel-dot"></div>
-    <div class="reel-dot"></div>
+  <div class="reel-dots" id="reel-dots"></div>
   </div>
 
   <!-- Service types -->
   <div class="video-types">
     <div class="video-type reveal">
       <p class="video-type-num">01</p>
-      <h4>Mini documentaries</h4>
-      <p>Short-format visual stories that bridge the gap between the artist's studio and the public eye, framing your creative process with a narrative depth that standard documentation misses.</p>
+      <h4>Event Promos</h4>
+      <p>I make short films for workshops and exhibitions. The three here are World Collage Day, Sip n Snip, and 33RPM.</p>
     </div>
     <div class="video-type reveal d1">
       <p class="video-type-num">02</p>
-      <h4>Hero videos</h4>
-      <p>"Hero" content designed to capture the movement, sound, and atmosphere of your practice, engaging viewers instantly. Looping, full-screen, built to live behind your name.</p>
+      <h4>Hero Videos</h4>
+      <p>I cut the studio hero video into a vertical frame. Looping, full-frame, made to sit behind a name or an exhibition, it holds the movement and atmosphere of the work.</p>
     </div>
     <div class="video-type reveal d2">
       <p class="video-type-num">03</p>
-      <h4>Reels & demos</h4>
-      <p>High-impact short-format content for social. My background in cinematography means your reels carry a visual intelligence that cuts through the noise.</p>
+      <h4>Educational Videos</h4>
+      <p>I made two longer teaching films. These are the short cuts, and the full videos are on YouTube.</p>
     </div>
   </div>
 
@@ -1923,42 +2021,79 @@
   });
 
   // ── Reels ──────────────────────────────────
-  if (!isMobile) {
-    // Desktop: hover to play, reset on leave
-    document.querySelectorAll('.reel-phone').forEach(phone => {
-      const video = phone.querySelector('.reel-video');
-      if (!video) return;
-      phone.addEventListener('mouseenter', () => {
-        video.play().catch(() => {});
+  (function() {
+    const grid = document.querySelector('.reels-grid');
+    const dotsWrap = document.getElementById('reel-dots');
+    const items = grid ? [...grid.querySelectorAll('.reel-item')] : [];
+
+    if (grid && dotsWrap && items.length) {
+      dotsWrap.innerHTML = '';
+      items.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'reel-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Show reel ' + (i + 1));
+        dot.addEventListener('click', () => {
+          const item = items[i];
+          const mobile = window.innerWidth <= 600;
+          const left = mobile
+            ? item.offsetLeft - (grid.clientWidth - item.offsetWidth) / 2
+            : item.offsetLeft;
+          grid.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+        });
+        dotsWrap.appendChild(dot);
       });
-      phone.addEventListener('mouseleave', () => {
-        video.pause();
-        video.currentTime = 0;
-      });
-    });
-  } else {
-    // Mobile: tap to play/pause on each reel
-    document.querySelectorAll('.reel-phone').forEach(phone => {
-      const video = phone.querySelector('.reel-video');
-      if (!video) return;
-      phone.addEventListener('click', () => {
-        if (video.paused) video.play().catch(() => {});
-        else video.pause();
-      });
+
+      const syncDots = () => {
+        const dots = [...dotsWrap.querySelectorAll('.reel-dot')];
+        const gridRect = grid.getBoundingClientRect();
+        let index = 0;
+        let best = -1;
+        items.forEach((item, i) => {
+          const r = item.getBoundingClientRect();
+          const visible = Math.min(r.right, gridRect.right) - Math.max(r.left, gridRect.left);
+          const ratio = r.width ? visible / r.width : 0;
+          if (ratio > best + 0.08) {
+            best = ratio;
+            index = i;
+          }
+        });
+        const max = grid.scrollWidth - grid.clientWidth;
+        if (max > 4 && grid.scrollLeft >= max - 4) index = items.length - 1;
+        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+      };
+
+      grid.addEventListener('scroll', syncDots, { passive: true });
+      syncDots();
+    }
+
+    document.querySelectorAll('.reel-watch').forEach(link => {
+      link.addEventListener('click', event => event.stopPropagation());
     });
 
-    // Swipe dots — update active dot on scroll
-    const grid = document.querySelector('.reels-grid');
-    const dots = document.querySelectorAll('.reel-dot');
-    const dotsWrap = document.getElementById('reel-dots');
-    if (grid && dots.length && dotsWrap) {
-      dotsWrap.style.display = 'flex';
-      grid.addEventListener('scroll', () => {
-        const index = Math.round(grid.scrollLeft / grid.offsetWidth);
-        dots.forEach((d, i) => d.classList.toggle('active', i === index));
-      }, { passive: true });
+    if (!isMobile) {
+      document.querySelectorAll('.reel-phone').forEach(phone => {
+        const video = phone.querySelector('.reel-video');
+        if (!video) return;
+        phone.addEventListener('mouseenter', () => {
+          video.play().catch(() => {});
+        });
+        phone.addEventListener('mouseleave', () => {
+          video.pause();
+          video.currentTime = 0;
+        });
+      });
+    } else {
+      document.querySelectorAll('.reel-phone').forEach(phone => {
+        const video = phone.querySelector('.reel-video');
+        if (!video) return;
+        phone.addEventListener('click', () => {
+          if (video.paused) video.play().catch(() => {});
+          else video.pause();
+        });
+      });
     }
-  }
+  })();
 
   // ── Site case images fade-in ───────────────
   document.querySelectorAll('.site-case-img').forEach(img => {

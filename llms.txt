@@ -8,7 +8,7 @@ Don Samec is a photographer, filmmaker and web developer who helps artists and g
 
 - [About](https://www.donsamec.com/#about): Background, experience, Poetonic practice and exhibition history.
 - [Photography](https://www.donsamec.com/#photography): High-fidelity artwork digitization for archives, catalogues and reproduction.
-- [Video](https://www.donsamec.com/#video): Mini documentaries, hero videos and social reels for artists and galleries.
+- [Video](https://www.donsamec.com/#video): Event promos, hero videos and educational videos for artists and galleries.
 - [Websites](https://www.donsamec.com/#websites): Three tiers of custom artist websites — static, CMS-editable, or full ecommerce platform.
 - [Contact](https://www.donsamec.com/#contact): Email, phone and location details.
 
